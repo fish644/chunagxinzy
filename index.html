@@ -1,0 +1,324 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>华夏历史事件时间线</title>
+    <style>
+        body {
+            font-family: 'SimSun', sans-serif;
+            background-color: #f5deb3; /* 米黄色 */
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+        .container {
+            position: relative;
+            width: 100%;
+            max-width: 1200px;
+            margin: auto;
+            padding: 20px;
+        }
+        .timeline {
+            position: relative;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px 0;
+        }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            width: 6px;
+            height: 100%;
+            background-color: black;
+            z-index: 4;
+        }
+        .content {
+            padding: 20px 30px;
+            position: relative;
+            background-color: inherit;
+            width: 40%;
+            border-radius: 6px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        .content::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 0;
+            top: 22px;
+            right: -16px;
+            border-top: 16px solid transparent;
+            border-bottom: 16px solid transparent;
+            border-left: 16px solid white;
+        }
+        .left {
+            left: 0;
+        }
+        .right {
+            left: 51%;
+        }
+        .right::after {
+            left: -16px;
+            border-left: 0;
+            border-right: 16px solid white;
+        }
+        .year {
+            display: block;
+            color: black;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+        .text {
+            color: black;
+            padding: 10px;
+        }
+        .event-card:hover {
+            transform: translateY(-10px) scale(1.05);
+            transition: all 0.3s ease-in-out;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .header h1 {
+            font-family: 'KaiTi', cursive;
+            color: black;
+        }
+        .period-filter {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .search-bar {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .slider-container {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .slider {
+            width: 80%;
+            margin: auto;
+        }
+        .back-to-top {
+            position: fixed;
+            bottom: 20px;
+            right: 30px;
+            cursor: pointer;
+            display: none;
+        }
+        @media screen and (max-width: 600px) {
+            .timeline::before {
+                left: 30px;
+            }
+            .container {
+                padding: 10px;
+            }
+            .content {
+                width: 100%;
+                padding: 15px;
+                margin: 20px 0;
+            }
+            .left::after,
+            .right::after {
+                left: 15px;
+            }
+            .right::after {
+                left: 30px;
+            }
+            .header h1 {
+                font-size: 2em;
+            }
+        }
+        .period-btn {
+            margin: 5px;
+            padding: 10px 20px;
+            background-color: #d2b48c;
+            border: none;
+            cursor: pointer;
+            font-family: 'SimSun', sans-serif;
+        }
+        .period-btn.active {
+            background-color: #a0522d;
+        }
+        .scale-control {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .scale-input {
+            width: 50%;
+            padding: 10px;
+            font-family: 'SimSun', sans-serif;
+        }
+    </style></head><body><div class="container">
+    <div class="header">
+        <h1>华夏历史事件时间线</h1>
+    </div>
+    <div class="period-filter">
+        <button class="period-btn active" onclick="filterPeriod('all')">全部</button>
+        <button class="period-btn" onclick="filterPeriod('ancient')">古代史</button>
+        <button class="period-btn" onclick="filterPeriod('medieval')">中古史</button>
+        <button class="period-btn" onclick="filterPeriod('modern')">近代史</button>
+        <button class="period-btn" onclick="filterPeriod('contemporary')">现代史</button>
+    </div>
+    <div class="search-bar">
+        <input type="text" id="searchInput" onkeyup="searchEvents()" placeholder="搜索历史事件...">
+    </div>
+    <div class="scale-control">
+        <label for="scaleInput">缩放比例:</label>
+        <input type="range" id="scaleInput" min="0.5" max="2" step="0.1" value="1" onchange="adjustScale()">
+    </div>
+    <div class="timeline" id="timeline">
+        <!-- 古代史 -->
+        <div class="content event-card ancient">
+            <div class="year">公元前2070年</div>
+            <div class="text"><strong>夏朝建立</strong>: 大禹建立了中国第一个王朝。</div>
+        </div>
+        <div class="content event-card ancient">
+            <div class="year">公元前1046年</div>
+            <div class="text"><strong>商朝建立</strong>: 汤灭桀，建立商朝。</div>
+        </div>
+        <div class="content event-card ancient">
+            <div class="year">公元前770年</div>
+            <div class="text"><strong>周朝建立</strong>: 周武王伐纣，建立周朝。</div>
+        </div>
+        <div class="content event-card ancient">
+            <div class="year">公元前221年</div>
+            <div class="text"><strong>秦朝统一六国</strong>: 秦始皇统一六国，建立秦朝。</div>
+        </div>
+        <div class="content event-card ancient">
+            <div class="year">公元前206年</div>
+            <div class="text"><strong>楚汉战争结束</strong>: 楚汉之争结束，刘邦建立西汉。</div>
+        </div>
+        <div class="content event-card ancient">
+            <div class="year">公元220年</div>
+            <div class="text"><strong>三国时期开始</strong>: 曹操、刘备、孙权三分天下。</div>
+        </div>
+ 
+        <!-- 中古史 -->
+        <div class="content event-card medieval">
+            <div class="year">581年</div>
+            <div class="text"><strong>隋朝建立</strong>: 杨坚建立隋朝，结束了长期分裂局面。</div>
+        </div>
+        <div class="content event-card medieval">
+            <div class="year">618年</div>
+            <div class="text"><strong>唐朝建立</strong>: 李渊建立唐朝，进入盛世。</div>
+        </div>
+        <div class="content event-card medieval">
+            <div class="year">960年</div>
+            <div class="text"><strong>宋朝建立</strong>: 赵匡胤建立北宋，开启文化繁荣。</div>
+        </div>
+        <div class="content event-card medieval">
+            <div class="year">1271年</div>
+            <div class="text"><strong>元朝建立</strong>: 忽必烈建立元朝，首都迁至大都。</div>
+        </div>
+        <div class="content event-card medieval">
+            <div class="year">1368年</div>
+            <div class="text"><strong>明朝建立</strong>: 朱元璋建立明朝，恢复汉族统治。</div>
+        </div>
+        <div class="content event-card medieval">
+            <div class="year">1644年</div>
+            <div class="text"><strong>清朝建立</strong>: 努尔哈赤之子福临建立清朝，入关定都北京。</div>
+        </div>
+ 
+        <!-- 近代史 -->
+        <div class="content event-card modern">
+            <div class="year">1840年</div>
+            <div class="text"><strong>鸦片战争</strong>: 英国发动鸦片战争，中国战败签订《南京条约》。</div>
+        </div>
+        <div class="content event-card modern">
+            <div class="year">1911年</div>
+            <div class="text"><strong>辛亥革命</strong>: 孙中山领导推翻清朝，建立中华民国。</div>
+        </div>
+        <div class="content event-card modern">
+            <div class="year">1919年</div>
+            <div class="text"><strong>五四运动</strong>: 青年学生抗议巴黎和会，反对帝国主义。</div>
+        </div>
+        <div class="content event-card modern">
+            <div class="year">1921年</div>
+            <div class="text"><strong>中国共产党成立</strong>: 中国共产党在浙江嘉兴南湖成立。</div>
+        </div>
+        <div class="content event-card modern">
+            <div class="year">1937年</div>
+            <div class="text"><strong>抗日战争</strong>: 日本全面侵华，中国人民奋起抵抗。</div>
+        </div>
+        <div class="content event-card modern">
+            <div class="year">1949年</div>
+            <div class="text"><strong>中华人民共和国成立</strong>: 毛泽东宣布中华人民共和国成立。</div>
+        </div>
+ 
+        <!-- 现代史 -->
+        <div class="content event-card contemporary">
+            <div class="year">1950年</div>
+            <div class="text"><strong>抗美援朝</strong>: 中国人民志愿军赴朝鲜作战，支援朝鲜人民。</div>
+        </div>
+        <div class="content event-card contemporary">
+            <div class="year">1978年</div>
+            <div class="text"><strong>改革开放</strong>: 改革开放政策启动，中国经济快速发展。</div>
+        </div>
+        <div class="content event-card contemporary">
+            <div class="year">1997年</div>
+            <div class="text"><strong>香港回归</strong>: 香港特别行政区成立，实行一国两制。</div>
+        </div>
+        <div class="content event-card contemporary">
+            <div class="year">2008年</div>
+            <div class="text"><strong>北京奥运会</strong>: 北京成功举办了第29届夏季奥林匹克运动会。</div>
+        </div>
+        <div class="content event-card contemporary">
+            <div class="year">2015年</div>
+            <div class="text"><strong>纪念抗战胜利70周年</strong>: 庆祝中国人民抗日战争暨世界反法西斯战争胜利70周年。</div>
+        </div>
+        <div class="content event-card contemporary">
+            <div class="year">2021年</div>
+            <div class="text"><strong>庆祝建党100周年</strong>: 庆祝中国共产党成立100周年。</div>
+        </div>
+    </div>
+    <button class="back-to-top" onclick="scrollToTop()">回到顶部</button></div>
+<script>
+    function filterPeriod(period) {
+        const events = document.querySelectorAll('.event-card');
+        events.forEach(event => {
+            if (period === 'all' || event.classList.contains(period)) {
+                event.style.display = 'block';
+            } else {
+                event.style.display = 'none';
+            }
+        });
+        document.querySelectorAll('.period-btn').forEach(btn => btn.classList.remove('active'));
+        document.querySelector(`.period-btn[onclick*="${period}"]`).classList.add('active');
+    }
+ 
+    function searchEvents() {
+        const input = document.getElementById('searchInput').value.toLowerCase();
+        const events = document.querySelectorAll('.event-card');
+        events.forEach(event => {
+            const title = event.querySelector('.text strong').textContent.toLowerCase();
+            const description = event.querySelector('.text').textContent.toLowerCase();
+            if (title.includes(input) || description.includes(input)) {
+                event.style.display = 'block';
+            } else {
+                event.style.display = 'none';
+            }
+        });
+    }
+ 
+    window.onscroll = function() { scrollFunction(); };
+ 
+    function scrollFunction() {
+        if (document.body.scrollTop > 20 || document.documentElement.scrollTop > 20) {
+            document.querySelector('.back-to-top').style.display = "block";
+        } else {
+            document.querySelector('.back-to-top').style.display = "none";
+        }
+    }
+ 
+    function scrollToTop() {
+        document.body.scrollTop = 0;
+        document.documentElement.scrollTop = 0;
+    }
+ 
+    function adjustScale() {
+        const scaleValue = document.getElementById('scaleInput').value;
+        document.querySelector('.timeline').style.transform = `scale(${scaleValue})`;
+        document.querySelector('.timeline').style.transformOrigin = 'top left';
+    }</script></body></html>
